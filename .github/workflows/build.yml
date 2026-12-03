@@ -1,0 +1,33 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: Build debug APK
+        run: |
+          # Usa el settings.gradle.kts menos profundo (el de la raiz si existe)
+          FILE=$(find . -name settings.gradle.kts -not -path './.git/*' | awk '{print gsub("/","/"), $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
+          DIR=$(dirname "$FILE")
+          echo "Proyecto en: $DIR"
+          gradle -p "$DIR" assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zombie-clock-widget-apk
+          path: "**/build/outputs/apk/debug/app-debug.apk"
