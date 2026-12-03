@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Zombie Clock Widget</string>
+    <string name="widget_description">Hora en 24 hs con la fecha al costado</string>
+    <string name="help_text">Zombie Clock Widget\n\nMantené apretada la pantalla de inicio, tocá \"Widgets\" y arrastrá \"Zombie Clock Widget\".</string>
+</resources>
